@@ -354,7 +354,7 @@ input[type="text"]:focus{
 
       <div id="inputControls" class="hide" style="margin-top:16px">
         <form id="answerForm" class="row" onsubmit="submitTypedAnswer(event)">
-          <input id="typedAnswer" type="text" placeholder="用語を入力（Enterで回答・表記ゆれOK）" autocomplete="off" style="flex:1;min-width:200px">
+          <input id="typedAnswer" type="text" placeholder="用語を入力（空Enterで「わからない」）" autocomplete="off" style="flex:1;min-width:200px">
           <button class="btn primary" type="submit">回答する</button>
           <button class="btn ghost" type="button" onclick="markUnknown()">わからない</button>
         </form>
@@ -437,7 +437,7 @@ const extraAnswers = {
   "「土地に関する布告」": ["土地に関する布告", "土地の布告"],
   "ブレスト＝リトフスク条約": ["ブレストリトフスク条約", "ブレスト・リトフスク条約", "ブレスト=リトフスク条約"],
   "対ソ干渉戦争": ["対ソ干渉", "干渉戦争"],
-  "ソヴィエト社会主義共和国連邦": ["ソ連", "ソビエト社会主義共和国連邦", "ソヴィエト連邦", "ソビエト連邦", "USSR"],
+  "ソヴィエト社会主義共和国連邦": ["ソ連", "ソビエト社会主義共和国連邦", "ソヴィエト連邦", "ソヴィエト連邦", "USSR"],
   "ヴァイマル共和国": ["ワイマール共和国", "ヴァイマル共和政", "ワイマール共和政"],
   "十四カ条の平和原則": ["十四か条の平和原則", "14カ条の平和原則", "14か条の平和原則", "十四ヵ条の平和原則", "14ヵ条の平和原則"],
   "ヴェルサイユ条約": ["ベルサイユ条約", "ヴェルサイユ条約"],
@@ -632,7 +632,7 @@ function submitTypedAnswer(event) {
   const q = active[current];
   const typed = $('typedAnswer').value.trim();
   if (!typed) {
-    setFeedback('答えを入力するか、「わからない」を押してね。', 'warn');
+    markUnknown();
     return;
   }
   answered = true;
